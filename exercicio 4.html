@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exercicio 4</title>
+    <style>
+        body{
+            background: linear-gradient(20deg, #fff,#ffaf36,#000000);
+        }
+        .centralizar{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            height:100vh;
+             flex-direction: column;
+
+        }
+        .botao{
+            margin-top:10px
+        }
+            input{
+        border: none;
+        border-radius:5px;
+        padding:2px;
+    }
+
+    button:hover{
+       transform: scale(1.09);
+       transition:0.2s ease-out;
+       text-decoration: none;
+    }
+    button{
+      border-radius: 10px;
+      border:none;
+      padding:10px;
+      color: rgb(255, 255, 255);
+      margin-left: auto;
+      margin-right: auto;
+      background-color:green;
+      cursor: pointer;
+      
+    }
+    </style>
+
+</head>
+<body>
+
+      <div class="centralizar">
+        <h2>exercicio 4</h2>
+        <label>digite  o seu peso(Kg):</label>
+    <input id="peso"  type="number">
+        <label style="margin-top:20px;">digite  a sua altura(M):</label>
+    <input id="altura" aria-placeholder="aaa"  type="number">
+   <button class="botao" onclick="verificador()">enviar</button>
+      <h4>IMC:</h4>
+      <p id="imc"></p>
+         <h4>Classificação:</h4>
+          <p id="resultado"></p>
+      </div>
+   
+  
+    <script>
+        function verificador(){
+           
+            peso=parseFloat(document.getElementById('peso').value)
+            altura=parseFloat(document.getElementById('altura').value)
+           resultadoimc=document.getElementById('imc')
+                  resultado=document.getElementById('resultado')
+       
+            resultado.innerHTML='';
+      
+        if(isNaN(peso)||isNaN(altura))
+        {
+             document.getElementById('resultado').innerHTML="digite um valor valido";
+              document.getElementById('imc').innerHTML="digite um valor valido";
+        }
+     
+
+ else{
+      imc=peso/(altura*altura);
+    
+ resultadoimc.innerHTML=imc.toFixed(2);
+        if(imc<16)
+        {
+          resultado.innerHTML='Magreza grau III';
+        }
+        else if(imc<16.9)
+        {
+            resultado.innerHTML='Magreza grau II';
+        }
+          else if(imc<18.4)
+        {
+            resultado.innerHTML='Magreza grau I';
+        }
+          else if(imc<24.9)
+        {
+            resultado.innerHTML='Eutrofia';
+        }
+          else if(imc<29.9)
+        {
+            resultado.innerHTML='Pre-obsidade';
+        }
+               else if(imc<34.9)
+        {
+            resultado.innerHTML='Obesidade moderada (grau I)';
+        }
+               else if(imc<39.9)
+        {
+            resultado.innerHTML='Obesidade severa ( grau II)';
+        }
+           else 
+        {
+            resultado.innerHTML='Obesidade muito severa ( grau III)';
+        }
+    }
+        }
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exercicio 2</title>
+    <style>
+        body{
+            background:linear-gradient(20deg, #fff,#0c95aa,#000000);
+        }
+        .centralizar{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            height:100vh;
+             flex-direction: column;
+
+        }
+            input{
+        border: none;
+        border-radius:5px;
+        padding:2px;
+    }
+
+    button:hover{
+       transform: scale(1.09);
+       transition:0.2s ease-out;
+       text-decoration: none;
+    }
+    button{
+      border-radius: 10px;
+      border:none;
+      padding:10px;
+      color: rgb(255, 255, 255);
+      margin-left: auto;
+      margin-right: auto;
+      background-color:green;
+      cursor: pointer;
+      
+    }
+        .botao{
+            margin-top:10px
+        }
+    </style>
+
+</head>
+<body>
+
+      <div class="centralizar">
+        <h2>exercicio 2</h2>
+        <label>digite  um numero:</label>
+    <input id="verificar"  style="margin-top:10px;"  type="number">
+   <button class="botao" onclick="verificador()">enviar</button>
+      <p id="resultado"></p>
+      </div>
+   
+  
+    <script>
+        function verificador(){
+           
+            calcular=parseFloat(document.getElementById('verificar').value)
+           resultado=document.getElementById('resultado')
+           resultado.innerHTML='';
+          for(let a=1;a<=10;a++)
+          {
+           resu=calcular*a;
+             resultado.innerHTML += `<p>${calcular} x ${a} = ${resu}</p>`;
+          }
+
+        }
+
+    </script>
+</body>
+</html>

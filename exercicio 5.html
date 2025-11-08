@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exercicio 5</title>
+    <style>
+      body{
+           background: linear-gradient(20deg,#ffff,#213488, #000000);
+        
+        }
+         .centralizar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      height: 100vh;
+      flex-direction: column;
+
+    }
+    input{
+        border: none;
+        border-radius:5px;
+        padding:2px;
+    }
+
+    button:hover{
+       transform: scale(1.09);
+       transition:0.2s ease-out;
+       text-decoration: none;
+    }
+    button{
+      border-radius: 10px;
+      border:none;
+      padding:10px;
+      color: rgb(255, 255, 255);
+      margin-left: auto;
+      margin-right: auto;
+      background-color:green;
+      cursor: pointer;
+      
+    }
+ 
+        .botao{
+            margin-top:10px
+        }
+    </style>
+
+</head>
+<body>
+
+      <div class="centralizar">
+        <h2>exercicio 5</h2>
+        <label>Digite a temperatura em Celsius:</label>
+    <input id="Celsius" style="margin-top:10px;" type="number">
+   <button class="botao" onclick="verificador()">enviar</button>
+      <h4>Fahrenheit:</h4>
+      <p id="Fahrenheit"></p>
+         <h4>Kelvin:</h4>
+          <p id="kelvin"></p>
+      </div>
+   
+  
+    <script>
+        function verificador(){
+           
+        Celsius=parseFloat(document.getElementById('Celsius').value)
+           respkelvin=document.getElementById('kelvin')
+                  respFahrenheit=document.getElementById('Fahrenheit')
+        
+   
+           Fahrenheit=Celsius*9/5+32;
+               kelvin=Celsius+273.15;
+           respFahrenheit.innerHTML=Fahrenheit+'° F';
+           respkelvin.innerHTML=kelvin+'K';
+       
+            
+
+     
+
+        }
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exercicio 3</title>
+    <style>
+        body{
+            background: linear-gradient(20deg, #fff,#598e59,#000000);
+        }
+        .centralizar{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            height:100vh;
+             flex-direction: column;
+
+        }
+        .botao{
+            margin-top:10px
+        }
+            input{
+        border: none;
+        border-radius:5px;
+        padding:2px;
+    }
+
+    button:hover{
+       transform: scale(1.09);
+       transition:0.2s ease-out;
+       text-decoration: none;
+    }
+    button{
+      border-radius: 10px;
+      border:none;
+      padding:10px;
+      color: rgb(255, 255, 255);
+      margin-left: auto;
+      margin-right: auto;
+      background-color:green;
+      cursor: pointer;
+      
+    }
+    </style>
+
+</head>
+<body>
+      <div class="centralizar">
+  <h2>exercicio 3</h2>
+        <label>digite a sua idade:</label>
+    <input id="verificar" style="margin-top:10px;" type="number">
+   <button class="botao" onclick="verificador()">enviar</button>
+      <p id="resultado"></p>
+      </div>
+
+ 
+    <script>
+        function verificador(){
+            idade=parseFloat(document.getElementById('verificar').value)
+        if(idade<=12)
+        {
+             document.getElementById('resultado').innerHTML="Você é criança";
+        }
+        else if(idade<=17)
+        { 
+          document.getElementById('resultado').innerHTML="Você é adolescente";
+        }
+        else if(idade<=59){
+           document.getElementById('resultado').innerHTML="Você é adulto";
+        }
+          else if(idade<=60){
+           document.getElementById('resultado').innerHTML="Você é idoso";
+        }
+
+        }
+
+    </script>
+</body>
+</html>

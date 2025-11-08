@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>exercicio 7</title>
+  <style>
+   body{
+            background: linear-gradient(20deg, #fff,#aa08b3,#000000);
+        }
+        .centralizar{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            height:100vh;
+             flex-direction: column;
+
+        }
+        .botao{
+            margin-top:10px
+        }
+            input{
+        border: none;
+        border-radius:5px;
+        padding:2px;
+    }
+
+    button:hover{
+       transform: scale(1.09);
+       transition:0.2s ease-out;
+       text-decoration: none;
+    }
+    button{
+      border-radius: 10px;
+      border:none;
+      padding:10px;
+      color: rgb(255, 255, 255);
+      margin-left: auto;
+      margin-right: auto;
+      background-color:green;
+      cursor: pointer;
+      
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div class="centralizar">
+    <h2>Exercicio 7 </h2>
+    <label>Digite um Numero:</label>
+    <input id="numero" style="margin-top:10px;" type="number">
+    <div class="alinhar">
+    <button class="a" onclick="verificador()" style="background-color: green ; cursor: pointer; margin-top:10px;">Adicionar</button>
+     <button onclick="reiniciar()" class="b" style="background-color: red; cursor: pointer; margin-top:10px;    margin-left: 10px;">Reiniciar</button>
+     </div>
+    <p id="resultado"></p>
+  </div>
+
+
+  <script>
+    let soma = 0;
+      
+ 
+
+    function verificador() {
+    
+const Numero = document.getElementById('numero');
+      const numero = Number(Numero.value);
+      const resp = document.getElementById('resultado');
+
+      if (numero === 0) {
+            
+        resp.innerHTML = 'Resultado da soma é:' + soma;
+        Numero.disabled = true;
+
+      }
+      else {
+        soma += numero;
+
+      Numero.value = '';
+    }
+      
+
+
+
+
+
+
+    }
+     function reiniciar(){
+      const Numero = document.getElementById('numero');
+      const numero = Number(Numero.value);
+      const resp = document.getElementById('resultado');
+       Numero.disabled = false;
+           resp.innerHTML = '' ;
+       soma = 0;
+       
+      Numero.value = '';
+    }
+
+
+
+  </script>
+
+
+
+
+</body>
+
+</html>

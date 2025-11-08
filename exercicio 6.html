@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exercicio 6</title>
+    <style>
+      body{
+            background:linear-gradient(200deg,#000000,#0c95ab,#0c95aa ,#0c95aa,#fff);
+            min-height:100vh;
+        }
+          .centralizar{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            height:auto;
+             flex-direction: column;
+
+        }
+        .botao{
+            margin-top:10px
+        }
+            input{
+        border: none;
+        border-radius:5px;
+        padding:2px;
+    }
+
+    button:hover{
+       transform: scale(1.09);
+       transition:0.2s ease-out;
+       text-decoration: none;
+    }
+    button{
+      border-radius: 10px;
+      border:none;
+      padding:10px;
+      color: rgb(255, 255, 255);
+      margin-left: auto;
+      margin-right: auto;
+      background-color:green;
+      cursor: pointer;
+      
+    }
+        .botao{
+            margin-top:10px
+        }
+    </style>
+
+</head>
+<body>
+      <div class="centralizar">
+  <h2>Exercicio 6</h2>
+        <label>Numeros Pares de 0 a 100</label>
+   <button class="botao" onclick="verificador()">Mostrar</button>
+      <p id="resultado" style="margin-top: -10;"></p>
+      </div>
+
+ 
+    <script>
+    
+  
+        function verificador(){
+              resultado=document.getElementById('resultado');
+           resultado.innerHTML = '';
+          for(let numero=0;numero<=100;numero++)
+          {
+            
+            if(numero % 2===0){
+              
+              resultado.innerHTML +=`<p>Número:${numero} </p>`;
+
+            }
+          }
+
+
+        }
+
+    </script>
+</body>
+</html>

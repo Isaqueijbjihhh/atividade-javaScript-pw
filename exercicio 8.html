@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exercicio 8</title>
+    <style>
+         body{
+            background: linear-gradient(20deg, #fff,#ffaf36,#000000);
+        }
+        .centralizar{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            height:100vh;
+             flex-direction: column;
+
+        }
+        .botao{
+            margin-top:10px
+        }
+            input{
+        border: none;
+        border-radius:5px;
+        padding:2px;
+    }
+
+    button:hover{
+       transform: scale(1.09);
+       transition:0.2s ease-out;
+       text-decoration: none;
+    }
+    button{
+      border-radius: 10px;
+      border:none;
+      padding:10px;
+      color: rgb(255, 255, 255);
+      margin-left: auto;
+      margin-right: auto;
+      background-color:green;
+      cursor: pointer;
+      
+    }
+    </style>
+
+</head>
+<body>
+      <div class="centralizar">
+             <h2>Exercicio 8</h2>
+        <label>Digite  a sua Data de Nascimento</label>
+    <input id="nascimento" placeholder="dia/mes/ano" style="margin-top:10px;" type="date">
+   <button class="botao" onclick="verificador()">Enviar</button>
+      <p id="resultado"></p>
+      </div>
+
+ 
+    <script>
+           function verificador() {
+            const resultado = document.getElementById('resultado');
+            const nascimento= document.getElementById('nascimento').value;
+
+            const datanascimento = new Date(nascimento);
+            const hoje = new Date();
+
+            let idade = hoje.getFullYear() - datanascimento.getFullYear();
+
+        
+
+            resultado.innerHTML = `Você tem ${idade} anos.`;
+        }
+
+    </script>
+</body>
+</html>
